@@ -1,0 +1,68 @@
+# Die Schritte des Beispielzettels auf der Startseite.
+# text: sachlich, ohne interne Fachbegriffe
+# legende: zeigt die Farben der Wortarten
+# Der Zettel selbst entsteht in assets/js/beispiel.js.
+
+- kurz: Eingang
+  titel: Eingang
+  text: |
+    Ein Kassenzettel liegt als Foto oder als eBon vor, also als digitaler Beleg im
+    PDF-Format.
+
+    Verarbeitet wird nur der obere Teil, vom Kopf mit dem Geschäft über die Artikel bis
+    zur Summe. Der Abschnitt darunter mit Zahlungs- und Kartendaten wird abgeschnitten.
+
+- kurz: Texterkennung
+  titel: Texterkennung
+  text: |
+    Nach dem Zuschneiden erfasst eine lokale Texterkennung auf meinem Computer jedes Wort zusammen mit seiner
+    Position im Bild. Das Ergebnis prüfe ich manuell.
+
+    Erkennungsfehler wie **G0UDA** (Ziffer Null statt Buchstabe O) bleiben bewusst
+    erhalten. Sie treten auch im realen Einsatz auf, die Erkennung muss mit ihnen
+    umgehen können.
+
+- kurz: Markierung
+  titel: Markierung personenbezogener Angaben
+  text: |
+    Ich markiere alle Angaben, die Rückschlüsse auf Personen oder auf Ort und Zeitpunkt
+    des Einkaufs zulassen:
+
+    - Anschrift und Telefonnummer der Filiale
+    - Datum und Uhrzeit
+    - Personennamen, z. B. von Kassiererinnen und Kassierern
+    - Bon-, Kunden- und Kartennummern
+    - Steuernummer des Geschäfts
+    - bei kleinen Geschäften auch deren Name
+
+- kurz: Zensierung
+  titel: Zensierung durch fiktive Werte
+  text: |
+    Markierte Angaben ersetze ich durch erfundene Werte derselben Art, etwa eine
+    Straße durch eine andere Straße oder ein Datum durch ein anderes Datum. Die
+    ursprünglichen Angaben werden dabei aus Bild und Text entfernt.
+
+    Gegenüber einer Schwärzung bleibt der Beleg so realistisch und für das Training
+    verwertbar. Metadaten der Fotos, etwa Standortangaben, werden nicht übernommen.
+
+- kurz: Annotation
+  titel: Annotation und Prüfung
+  text: |
+    Jede Zeile erhält eine Kennzeichnung ihrer Funktion (links: Artikel, Menge, Pfand,
+    Summe usw.), jedes Wort eine Kennzeichnung seiner Bedeutung (farbig) und jeder
+    Artikel eine Warengruppe (rechts).
+
+    Abschließend prüfe ich die Annotation rechnerisch: Die Summe der Artikelbeträge muss
+    dem Gesamtbetrag entsprechen. Abweichungen weisen auf Fehler hin und werden manuell
+    korrigiert.
+  legende: true
+
+- kurz: Veröffentlichung
+  titel: Veröffentlichung
+  text: |
+    In den Datensatz gelangen ausschließlich das bearbeitete Bild und der annotierte
+    Text in der hier gezeigten Form. Name, E-Mail-Adresse oder andere Hinweise auf die
+    einsendende Person sind nicht enthalten.
+
+    Das Geschäft wird nur grob angegeben: bei Handelsketten die Kette, bei kleinen
+    Geschäften lediglich die Art, etwa Bäckerei, Blumenladen usw.

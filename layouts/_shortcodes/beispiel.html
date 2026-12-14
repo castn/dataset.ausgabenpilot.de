@@ -1,0 +1,34 @@
+{{- /* Der erfundene Beispielzettel zum Durchklicken. Texte: data/beispiel.yaml,
+       Zettel: assets/js/beispiel.js */ -}}
+<section id="beispiel" class="demo" tabindex="-1">
+<nav class="stepper" aria-label="Schritte"></nav>
+
+<div class="demo-body">
+<div class="receipt-wrap">
+<div class="receipt" aria-label="Beispielzettel"></div>
+<p class="check"><span>Rechenprüfung:</span> <span class="check-sum"></span></p>
+</div>
+
+<div class="steps">
+{{- range $i, $s := hugo.Data.beispiel }}
+<article class="step" data-title="{{ $s.kurz }}">
+<h3>{{ add $i 1 }} · {{ $s.titel }}</h3>
+{{ $s.text | $.Page.RenderString (dict "display" "block") }}
+{{- if $s.legende }}
+<p class="legend">
+{{- range slice (slice "name" "Name") (slice "menge" "Menge") (slice "einheit" "Einheit") (slice "stueckpreis" "Stückpreis") (slice "preis" "Preis") (slice "steuer" "Steuer") (slice "stichwort" "Stichwort") (slice "waehrung" "Währung") }}
+<span class="f-{{ index . 0 }}">{{ index . 1 }}</span>
+{{- end }}
+</p>
+{{- end }}
+</article>
+{{- end }}
+</div>
+</div>
+
+<div class="step-nav">
+<button type="button" class="prev">← Zurück</button>
+<button type="button" class="next">Weiter →</button>
+</div>
+<noscript><p class="note">Die schrittweise Darstellung des Beispiels erfordert JavaScript.</p></noscript>
+</section>
