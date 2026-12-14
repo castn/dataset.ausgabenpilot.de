@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="{{ site.Language.Locale }}">
+<head>
+  {{ partial "head.html" . }}
+</head>
+<body>
+  <main class="container">
+    <nav class="top">
+      <a class="kicker" href="https://ausgabenpilot.de/">Ausgabenpilot</a>
+      <span class="nav-links">
+        <a href="{{ "/" | relURL }}"{{ if .IsHome }} aria-current="page"{{ end }}>Übersicht</a>
+        <a href="{{ "/#mitmachen" | relURL }}">Beiträge</a>
+      </span>
+    </nav>
+    {{ block "main" . }}{{ end }}
+  </main>
+  <footer class="footer">
+    <a href="{{ site.Params.quelle }}">Quellcode dieser Seite</a> ·
+    <a href="https://models.ausgabenpilot.de/">Modelle</a> ·
+    <a href="https://ausgabenpilot.de/">ausgabenpilot.de</a>
+  </footer>
+</body>
+</html>

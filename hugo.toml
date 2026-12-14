@@ -1,0 +1,18 @@
+baseURL = "https://dataset.ausgabenpilot.de/"
+locale = "de-DE"
+defaultContentLanguage = "de"
+title = "Kassenzettel-Datensatz"
+disableKinds = ["taxonomy", "term", "rss", "sitemap"]
+
+[params]
+  description = "Reale Kassenzettel ohne personenbezogene Daten für Training und Evaluation der Belegerkennung in Ausgabenpilot."
+  quelle = "https://github.com/castn/dataset.ausgabenpilot.de"
+  # Adresse für Beiträge; leer, solange es noch keine gibt
+  kontakt = "receipts@ausgabenpilot.de"
+
+[markup.goldmark.renderer]
+  unsafe = false
+[markup.goldmark.parser.attribute]
+  block = true
+[markup.highlight]
+  codeFences = false

@@ -1,0 +1,6 @@
+/public/
+/resources/_gen/
+.hugo_build.lock
+
+# Entwürfe bis zur Veröffentlichung des Datensatzes
+/entwurf/

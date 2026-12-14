@@ -1,0 +1,189 @@
+/* Farben und Schrift wie auf ausgabenpilot.de und models.ausgabenpilot.de */
+:root {
+  --bg: #f7f8fa;
+  --fg: #1f2933;
+  --muted: #616e7c;
+  --accent: #2563eb;
+  --line: #d9dee5;
+  --code: #eceff3;
+  --mono: ui-monospace, "SFMono-Regular", "DejaVu Sans Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #111827; --fg: #e5e7eb; --muted: #9ca3af; --accent: #60a5fa; --line: #374151;
+    --code: #1f2937; }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+  line-height: 1.6;
+}
+a { color: var(--accent); }
+code, pre { font-family: var(--mono); font-size: .875em; }
+code { background: var(--code); padding: .05em .3em; border-radius: 3px; }
+.container { max-width: 48rem; margin: 0 auto; padding: 2rem 1.5rem; }
+nav.top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1rem;
+  margin-bottom: 2rem; font-size: .95rem; }
+.kicker { font-weight: 600; text-decoration: none; }
+.nav-links { display: flex; gap: 1rem; }
+.nav-links a { color: var(--muted); text-decoration: none; }
+.nav-links a:hover, .nav-links a[aria-current="page"] { color: var(--fg); }
+.nav-links a[aria-current="page"] { font-weight: 600; }
+h1 { font-size: clamp(2rem, 6vw, 3rem); margin: 0 0 .5rem; letter-spacing: -0.02em; }
+h2 { margin-top: 3rem; }
+h3 { font-size: 1rem; margin-bottom: .5rem; }
+.lead { font-size: 1.15rem; color: var(--muted); }
+.note { color: var(--muted); font-size: .875rem; }
+.footer { text-align: center; padding: 1.5rem; color: var(--muted); font-size: .875rem; }
+
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 2rem; }
+.cols ul { padding-left: 1.2rem; margin-top: 0; }
+@media (max-width: 40rem) { .cols { grid-template-columns: 1fr; } }
+
+pre { background: var(--code); padding: 1rem; border-radius: 6px; overflow-x: auto; line-height: 1.45; }
+pre code { background: none; padding: 0; font-size: .8rem; }
+table { width: 100%; border-collapse: collapse; font-size: .9rem; margin: 1rem 0; display: block; overflow-x: auto; }
+th, td { text-align: left; padding: .35rem .6rem .35rem 0; vertical-align: top; border-bottom: 1px solid var(--line); }
+h2[id] { scroll-margin-top: 1rem; }
+
+/* Kasten mit den Versprechen */
+.box { border: 1px solid var(--line); border-left: 4px solid #16a34a; border-radius: 8px;
+  padding: 1rem 1.25rem; margin: 1.5rem 0; background: color-mix(in srgb, #16a34a 5%, var(--bg)); }
+.box-title { font-weight: 700; margin: 0 0 .5rem; }
+ul.checks { list-style: none; padding: 0; margin: 0; }
+ul.checks li { position: relative; padding-left: 1.7rem; margin: .45rem 0; }
+ul.checks li::before { content: "✓"; position: absolute; left: 0; top: 0; color: #16a34a; font-weight: 700; }
+
+/* Beiträge */
+.cta { margin: 1.5rem 0 .25rem; }
+.button { display: inline-block; background: var(--accent); color: #fff; text-decoration: none;
+  font-weight: 600; padding: .6rem 1.2rem; border-radius: 999px; }
+.cta-soon { border: 1px dashed var(--line); border-radius: 8px; padding: .8rem 1rem; color: var(--muted); }
+
+pre.tree { background: var(--code); padding: 1rem; border-radius: 6px; overflow-x: auto;
+  line-height: 1.45; }
+
+/* ---------------------------------------------------------------- Beispiel */
+
+/* breiter als der Text, damit Zettel und Erklärung nebeneinander passen */
+.demo { margin-inline: calc(50% - min(33rem, 50vw - .75rem)); padding: 0 .25rem; }
+.demo:focus { outline: none; }
+
+.stepper { display: flex; flex-wrap: wrap; gap: .4rem; justify-content: center; margin: 1.5rem 0; }
+.stepper button, .step-nav button {
+  font: inherit; font-size: .9rem; color: var(--fg); background: transparent;
+  border: 1px solid var(--line); border-radius: 999px; padding: .3rem .85rem; cursor: pointer;
+}
+.stepper button b { color: var(--muted); margin-right: .2rem; }
+.stepper button[aria-current="step"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.stepper button[aria-current="step"] b { color: inherit; }
+.step-nav { display: flex; justify-content: center; gap: .6rem; margin-top: 1rem; }
+button:disabled { opacity: .4; cursor: default; }
+button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.demo-body { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2rem;
+  align-items: start; }
+@media (max-width: 62rem) { .demo-body { grid-template-columns: minmax(0, 1fr); } }
+.step h3 { margin-top: 0; font-size: 1.15rem; }
+.demo:not(.js) .stepper, .demo:not(.js) .step-nav, .demo:not(.js) .receipt-wrap,
+.demo:not(.js) .legend { display: none; }
+
+/* Der Zettel: je Zeile Rolle | Papier | Klasse */
+.receipt-wrap { overflow-x: auto; padding-bottom: .25rem; }
+.receipt { --paper: #fffefb; font-family: var(--mono); font-size: 13px; line-height: 1.6;
+  color: #23262b; width: max-content; margin: 0 auto; }
+.ln { display: grid; grid-template-columns: 6.2rem auto 11rem; }
+.ln .paper { white-space: pre; background: var(--paper); padding: 0 1rem;
+  box-shadow: 1px 0 0 rgba(0,0,0,.08), -1px 0 0 rgba(0,0,0,.08); transition: background .3s; }
+.ln:first-child .paper { padding-top: 1rem; box-shadow: 1px 0 0 rgba(0,0,0,.08), -1px 0 0 rgba(0,0,0,.08), 0 -1px 0 rgba(0,0,0,.08); }
+.ln.big .paper { font-weight: 700; }
+.ln:last-child .paper { padding-bottom: 1.2rem; }
+.ln.sep .paper { color: #9aa1a9; }
+
+.role { font-size: .62rem; line-height: 1; align-self: center; opacity: 0; transition: opacity .3s; }
+.label { align-self: center; line-height: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.label > span { display: none; }
+.role { text-align: right; padding-right: .6rem; letter-spacing: .03em; color: var(--muted); }
+.role.hervor { color: var(--accent); font-weight: 600; }
+.role.fett { color: var(--fg); font-weight: 600; }
+.label { padding-left: .6rem; font-family: system-ui, sans-serif; font-size: .75rem; color: var(--muted); }
+.label { color: var(--fg); }
+.label.link { font-size: .7rem; }
+
+/* Wörter: erfundener bzw. erkannter Text liegt genau über dem gedruckten (gleiche Länge) */
+.w { position: relative; display: inline-block; vertical-align: top; border-radius: 2px; transition: background .3s, outline-color .3s;
+  outline: 1px solid transparent; outline-offset: 0; }
+.fake, .read { position: absolute; left: 0; top: 0; visibility: hidden; }
+
+/* Schnitt */
+.ln.cut .paper { position: relative; height: 1.1rem; background:
+  repeating-linear-gradient(90deg, #9aa1a9 0 6px, transparent 6px 11px) center / 100% 1px no-repeat var(--paper); }
+.scissors { position: absolute; left: -.2rem; top: 50%; transform: translateY(-55%);
+  font-size: 1rem; color: #6b7280; background: var(--paper); line-height: 1; }
+.ln.below .paper { color: #4b5058; }
+
+/* Feldfarben: auf dem Zettel und in der Legende */
+.f-name { --field: #dbeafe; }
+.f-preis { --field: #bbf7d0; }
+.f-stueckpreis { --field: #a7f3d0; }
+.f-menge { --field: #fed7aa; }
+.f-einheit { --field: #fde68a; }
+.f-steuer { --field: #ddd6fe; }
+.f-stichwort { --field: #f5d0fe; }
+.f-waehrung { --field: #fbcfe8; }
+.legend { display: flex; flex-wrap: wrap; gap: .3rem; font-size: .85rem; }
+.step [class^="f-"] { background: var(--field); color: #1f2933; padding: 0 .3em; border-radius: 3px;
+  white-space: nowrap; }
+
+.check { text-align: center; font-size: .85rem; color: #15803d; margin: .75rem 0 0;
+  visibility: hidden; font-variant-numeric: tabular-nums; }
+@media (prefers-color-scheme: dark) { .check { color: #4ade80; } }
+.check span:first-child { color: var(--muted); }
+
+/* Schritt 1: Foto */
+.demo[data-step="1"] .receipt { --paper: #f1ece0; }
+
+/* ab Schritt 2: zugeschnitten, erkannt */
+.demo:not([data-step="1"]) .ln.below { display: none; }
+.demo:not([data-step="1"]) .ln.cut .paper { height: .7rem; background:
+  linear-gradient(-45deg, transparent 6px, var(--paper) 0) 0 0 / 12px 100%,
+  linear-gradient(45deg, transparent 6px, var(--paper) 0) 0 0 / 12px 100%; background-color: transparent; box-shadow: none; }
+.demo:not([data-step="1"]) .scissors { display: none; }
+.demo:not([data-step="1"]) .misread > .orig { visibility: hidden; }
+.demo:not([data-step="1"]) .misread > .read { visibility: visible; }
+.demo[data-step="2"] .w { outline-color: rgba(37, 99, 235, .55); background: rgba(37, 99, 235, .06); }
+.demo[data-step="2"] .misread { outline-color: #dc2626; background: rgba(220, 38, 38, .1);
+  text-decoration: underline wavy #dc2626; text-underline-offset: 3px; }
+
+/* Schritt 3: geschwärzt */
+.demo[data-step="3"] .cz .orig { background: #111; color: transparent; border-radius: 1px; }
+.demo[data-step="3"] .kind, .demo[data-step="4"] .kind { display: inline; }
+.kind { font-size: .7rem; color: var(--fg); }
+
+/* ab Schritt 4: erfundene Werte */
+.demo[data-step="4"] .cz > .orig, .demo[data-step="5"] .cz > .orig,
+.demo[data-step="6"] .cz > .orig { visibility: hidden; }
+.demo[data-step="4"] .cz > .fake, .demo[data-step="5"] .cz > .fake,
+.demo[data-step="6"] .cz > .fake { visibility: visible; }
+.demo[data-step="4"] .cz { background: #fde047; }
+.demo[data-step="5"] .cz, .demo[data-step="6"] .cz {
+  text-decoration: underline dotted #a16207; text-underline-offset: 3px; }
+
+/* Schritt 5: Labels */
+.demo[data-step="5"] .w { background: var(--field, transparent); }
+.demo[data-step="5"] .role { opacity: 1; }
+.demo[data-step="5"] .cls { display: inline; }
+.demo[data-step="5"] .check { visibility: visible; }
+
+@media (max-width: 40rem) {
+  .receipt { font-size: 10px; }
+  .ln { grid-template-columns: 3.7rem auto 5.6rem; }
+  .ln .paper { padding: 0 .6rem; }
+  .role { font-size: .5rem; padding-right: .35rem; }
+  .label { padding-left: .35rem; }
+  .cls > span, .kind { font-size: .6rem; }
+  .cls > span:last-child { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
