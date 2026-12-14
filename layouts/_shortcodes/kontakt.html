@@ -1,0 +1,6 @@
+{{- with site.Params.kontakt -}}
+<p class="cta"><a class="button" href="mailto:{{ . }}?subject=Beitrag%20zum%20Kassenzettel-Datensatz">Kassenzettel beitragen</a></p>
+<p class="note">Kontakt: <a href="mailto:{{ . }}">{{ . }}</a>. Du erhältst eine Antwort mit allen weiteren Schritten.</p>
+{{- else -}}
+<p class="cta-soon">Die Kontaktadresse für Beiträge wird derzeit eingerichtet und hier ergänzt.</p>
+{{- end -}}

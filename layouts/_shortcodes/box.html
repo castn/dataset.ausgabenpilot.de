@@ -1,0 +1,5 @@
+{{- /* Hervorgehobener Kasten: {{< box "Titel" >}}Markdown{{< /box >}} */ -}}
+<div class="box">
+{{- with .Get 0 }}<p class="box-title">{{ . }}</p>{{ end }}
+{{ .Inner | .Page.RenderString (dict "display" "block") }}
+</div>
