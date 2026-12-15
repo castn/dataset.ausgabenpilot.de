@@ -1,0 +1,19 @@
+version = 1
+
+# Code: Seitenrahmen, Shortcodes, Skript und Stylesheet
+[[annotations]]
+path = ["layouts/**", "assets/**"]
+SPDX-FileCopyrightText = "2026 Carsten Wesp"
+SPDX-License-Identifier = "GPL-3.0-or-later"
+
+# Texte: Inhalt der Seite, Texte des Beispiels, README
+[[annotations]]
+path = ["content/**", "data/**", "README.md"]
+SPDX-FileCopyrightText = "2026 Carsten Wesp"
+SPDX-License-Identifier = "CC-BY-4.0"
+
+# Konfiguration
+[[annotations]]
+path = ["hugo.toml", "archetypes/**", ".github/**", ".gitignore", "REUSE.toml"]
+SPDX-FileCopyrightText = "2026 Carsten Wesp"
+SPDX-License-Identifier = "CC0-1.0"
